@@ -112,4 +112,14 @@ export const samplePosts = [
       "Caught this golden light session at the local skatepark. Nothing but good vibes.",
     created_at: Date.now() - 5 * 24 * 60 * 60 * 1000,
   },
+  {
+    id: "11",
+    user: { name: "James Lee", email: "james.lee@example.com" },
+    photoUrl:
+      "https://market-resized.envatousercontent.com/previews/files/467057981/Image-Preview.jpg?w=590&h=590&cf_fit=crop&crop=top&format=auto&q=85&s=de5d95e9ab62b8a301cae06ec1858f8f6a0239e517cbe45abd4add13a4458b9a",
+    caption: "Skate and flow 🛹",
+    description:
+      "Caught this golden light session at the local skatepark. Nothing but good vibes.",
+    created_at: Date.now() - 5 * 24 * 60 * 60 * 1000,
+  },
 ];
