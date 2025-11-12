@@ -1,13 +1,14 @@
 import { FlatList, StyleSheet, Text, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
-import { COLORS, samplePosts } from "@/constants";
+import { COLORS } from "@/constants";
 import ProfileHeader from "@/components/ProfileHeader";
 import PostCard from "@/components/PostCard";
+import { useMainContext } from "@/providers/MainProvider";
+import EmptyPost from "@/components/EmptyPost";
 
-export default function Login() {
-  const handleLogout = async () => {};
-
+export default function Profile() {
+  const { user } = useMainContext();
   return (
     <View style={{ flex: 1, backgroundColor: COLORS.secondaryBg }}>
       <SafeAreaProvider>
@@ -41,7 +42,7 @@ export default function Login() {
                   fontSize: 50,
                 }}
               >
-                a
+                {user?.name.split("")[0]}
               </Text>
             </View>
             <View>
@@ -52,7 +53,7 @@ export default function Login() {
                   fontFamily: "bold",
                 }}
               >
-                Alexander Uchenna
+                {user?.name}
               </Text>
               <Text
                 style={{
@@ -61,7 +62,7 @@ export default function Login() {
                   fontFamily: "regular",
                 }}
               >
-                lexizuchenna@gmail.com
+                {user?.email}
               </Text>
             </View>
           </View>
@@ -74,15 +75,16 @@ export default function Login() {
                 marginBottom: 15,
               }}
             >
-              Recent posts
+              Your recent posts
             </Text>
 
             <FlatList
-              data={samplePosts}
+              data={[]}
               keyExtractor={({ id }) => id}
               renderItem={({ item }) => <PostCard post={item} />}
               ListFooterComponent={<View style={{ height: 250 }} />}
               showsVerticalScrollIndicator={false}
+              ListEmptyComponent={EmptyPost}
             />
           </View>
         </SafeAreaView>
