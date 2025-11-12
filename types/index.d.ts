@@ -1,3 +1,5 @@
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+
 export {};
 
 declare global {
@@ -20,4 +22,16 @@ declare global {
     isLogin: boolean;
     setIsLogin: React.Dispatch<React.SetStateAction<boolean>>;
   };
+
+  type RootStackParamList = {
+    on_boarding: undefined;
+    login: undefined;
+    register: undefined;
+    main_navigation: undefined;
+    feed: undefined;
+    create_post: undefined;
+    profile: undefined;
+  };
+
+  type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 }
