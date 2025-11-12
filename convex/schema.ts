@@ -7,7 +7,7 @@ export default defineSchema({
     email: v.string(),
     password: v.string(),
     created_at: v.string(),
-  }),
+  }).index("by_email", ["email"]),
 
   posts: defineTable({
     user: v.object({

@@ -1,4 +1,5 @@
 import {
+  ActivityIndicator,
   StyleSheet,
   Text,
   TextInput,
@@ -6,20 +7,23 @@ import {
   View,
 } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
-import { COLORS, SIZES } from "@/constants";
 import { useNavigation } from "@react-navigation/native";
 import { useState } from "react";
 
+import { COLORS, SIZES } from "@/constants";
+import { useMainContext } from "@/providers/MainProvider";
+
 export default function Register() {
   const navigation = useNavigation<NavigationProp>();
+  const [loading, setLoading] = useState<boolean>(false);
+  const { handleSignup } = useMainContext();
 
-  const [formData, setFormData] = useState<{
-    name: string;
-    email: string;
-    password: string;
-  }>({ email: "", password: "", name: "" });
-
-  const handleSignup = async () => {};
+  const [formData, setFormData] = useState<CreateUserForm>({
+    email: "",
+    password: "",
+    name: "",
+    confirm_password: "",
+  });
 
   return (
     <View style={{ flex: 1, backgroundColor: COLORS.secondaryBg }}>
@@ -67,6 +71,17 @@ export default function Register() {
                 setFormData((prev) => ({ ...prev, password: t }))
               }
             />
+            <TextInput
+              placeholder="Confirm Password"
+              placeholderTextColor="rgba(255, 255, 255, .3)"
+              style={styles.input}
+              textContentType="password"
+              value={formData.confirm_password}
+              secureTextEntry
+              onChangeText={(t) =>
+                setFormData((prev) => ({ ...prev, confirm_password: t }))
+              }
+            />
           </View>
 
           <View style={{ marginTop: 40 }}>
@@ -79,7 +94,7 @@ export default function Register() {
                 justifyContent: "center",
                 width: SIZES.width - 40,
               }}
-              onPress={handleSignup}
+              onPress={() => handleSignup(formData, setLoading)}
             >
               <Text
                 style={{
@@ -88,7 +103,11 @@ export default function Register() {
                   fontFamily: "medium",
                 }}
               >
-                Sign up
+                {loading ? (
+                  <ActivityIndicator size="small" color={"#fff"} />
+                ) : (
+                  "Sign up"
+                )}
               </Text>
             </TouchableOpacity>
           </View>

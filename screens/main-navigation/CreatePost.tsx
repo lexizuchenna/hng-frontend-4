@@ -39,15 +39,16 @@ export default function Login() {
           >
             Create a post
           </Text>
-          <View style={{ height: 300, width: "100%" }}>
+          <TouchableOpacity
+            activeOpacity={0.8}
+            style={{ height: 300, width: "100%" }}
+          >
             <Image
-              source={{
-                uri: "https://market-resized.envatousercontent.com/previews/files/467057981/Image-Preview.jpg?w=590&h=590&cf_fit=crop&crop=top&format=auto&q=85&s=de5d95e9ab62b8a301cae06ec1858f8f6a0239e517cbe45abd4add13a4458b9a",
-              }}
+              source={require("../../assets/images/upload.png")}
               style={{ width: "100%" }}
               height={300}
             />
-          </View>
+          </TouchableOpacity>
           <View>
             <TextInput
               placeholder="Add a caption"

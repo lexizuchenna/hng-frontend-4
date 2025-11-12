@@ -21,6 +21,10 @@ declare global {
     setUser: React.Dispatch<React.SetStateAction<User | null>>;
     isLogin: boolean;
     setIsLogin: React.Dispatch<React.SetStateAction<boolean>>;
+    handleSignup: (
+      formData: SignUpProps["formData"],
+      setLoading: SignUpProps["setLoading"]
+    ) => void;
   };
 
   type RootStackParamList = {
@@ -45,5 +49,17 @@ declare global {
     caption: string;
     description?: string;
     created_at: string;
+  };
+
+  type CreateUserForm = {
+    name: string;
+    email: string;
+    password: string;
+    confirm_password: string;
+  };
+
+  type SignUpProps = {
+    formData: CreateUserForm;
+    setLoading: React.Dispatch<React.SetStateAction<boolean>>;
   };
 }
