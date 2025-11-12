@@ -22,7 +22,7 @@ import Feed from "./screens/main-navigation/Feed";
 import CreatePost from "./screens/main-navigation/CreatePost";
 import Profile from "./screens/main-navigation/Profile";
 
-const Stack = createNativeStackNavigator();
+const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export default function App() {
   const [ready, setReady] = useState<boolean>(false);
@@ -79,7 +79,7 @@ export default function App() {
             {!isLogin ? (
               <Fragment>
                 <Stack.Screen
-                  name="on-boarding"
+                  name="on_boarding"
                   component={Onboarding}
                   options={{
                     headerShown: false,
@@ -103,7 +103,7 @@ export default function App() {
             ) : (
               <Fragment>
                 <Stack.Screen
-                  name="main-navigation"
+                  name="main_navigation"
                   component={MainNavigation}
                   options={{
                     headerShown: false,
@@ -117,7 +117,7 @@ export default function App() {
                   }}
                 />
                 <Stack.Screen
-                  name="create-post"
+                  name="create_post"
                   component={CreatePost}
                   options={{
                     headerShown: false,
