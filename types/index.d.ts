@@ -24,7 +24,7 @@ declare global {
     };
     image_url: string;
     caption: string;
-    description: string;
+    description?: string;
     created_at: string;
   };
 

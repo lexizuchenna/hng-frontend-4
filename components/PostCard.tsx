@@ -5,12 +5,12 @@ import { formatDistanceToNow } from "date-fns";
 type Post = {
   user: {
     name: string;
-    email: string;
+    id: string;
   };
-  photoUrl: string;
+  image_url: string;
   caption: string;
-  description: string;
-  created_at: number;
+  description?: string;
+  created_at: number | string;
 };
 
 interface PostCardProps {
@@ -82,7 +82,7 @@ const PostCard: React.FC<PostCardProps> = ({ post }) => {
         </View>
 
         <Image
-          source={{ uri: post.photoUrl }}
+          source={{ uri: post.image_url }}
           style={{
             width: "100%",
             height: 320,
@@ -107,15 +107,17 @@ const PostCard: React.FC<PostCardProps> = ({ post }) => {
           >
             {post.caption}
           </Text>
-          <Text
-            style={{
-              color: "#555",
-              fontSize: 14,
-              lineHeight: 20,
-            }}
-          >
-            {post.description}
-          </Text>
+          {post.description && (
+            <Text
+              style={{
+                color: "#555",
+                fontSize: 14,
+                lineHeight: 20,
+              }}
+            >
+              {post.description}
+            </Text>
+          )}
         </View>
       </View>
     </View>

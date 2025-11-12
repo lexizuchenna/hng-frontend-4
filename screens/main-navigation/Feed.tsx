@@ -3,8 +3,17 @@ import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
 import { COLORS, samplePosts } from "@/constants";
 import PostCard from "@/components/PostCard";
+import { useQuery } from "convex/react";
+import { api } from "@/convex/_generated/api";
+import EmptyPost from "@/components/EmptyPost";
+
+interface FeedPost extends Post {
+  id: string;
+}
 
 export default function Feed() {
+  const posts = useQuery(api.posts.fetchPosts);
+
   return (
     <View style={{ flex: 1, backgroundColor: COLORS.secondaryBg }}>
       <SafeAreaProvider>
@@ -37,23 +46,13 @@ export default function Feed() {
             }}
           >
             <View>
-              {/* <Text
-                style={{
-                  color: COLORS.primaryText,
-                  fontSize: 18,
-                  fontFamily: "medium",
-                  marginBottom: 10,
-                }}
-              >
-                The world’s talking, jump in!
-              </Text> */}
-
               <FlatList
-                data={samplePosts}
-                keyExtractor={({ id }) => id}
+                data={posts}
+                keyExtractor={({ _id }) => _id}
                 renderItem={({ item }) => <PostCard post={item} />}
                 ListFooterComponent={<View style={{ height: 70 }} />}
                 showsVerticalScrollIndicator={false}
+                ListEmptyComponent={EmptyPost}
               />
             </View>
           </View>

@@ -1,12 +1,14 @@
 import {
   ActivityIndicator,
   Image,
+  Platform,
   StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
   View,
 } from "react-native";
+import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { useState } from "react";
@@ -106,6 +108,13 @@ export default function Login() {
 
       showToast("Post successfully created!!!", "success");
       navigation.navigate("feed");
+      setFormData({
+        caption: "",
+        description: "",
+        user: { id: user?.id!, name: user?.name! },
+        image_url: "",
+        created_at: new Date().toISOString(),
+      });
     } catch (error) {
       console.log("error: ", error);
       showToast(extractConvexError(error), "error");
@@ -115,7 +124,14 @@ export default function Login() {
   };
 
   return (
-    <View style={{ flex: 1, backgroundColor: COLORS.secondaryBg }}>
+    <KeyboardAwareScrollView
+      style={{ flex: 1, backgroundColor: COLORS.secondaryBg }}
+      contentContainerStyle={{
+        flexGrow: 1,
+      }}
+      enableOnAndroid={true}
+      extraHeight={Platform.OS === "ios" ? 100 : 50} // adjust for tab bar
+    >
       <SafeAreaProvider>
         <SafeAreaView style={{ flex: 1, marginHorizontal: 20, paddingTop: 30 }}>
           <Text
@@ -128,6 +144,7 @@ export default function Login() {
           >
             Create a post
           </Text>
+
           <TouchableOpacity
             activeOpacity={0.8}
             style={{ height: 300, width: "100%" }}
@@ -144,6 +161,7 @@ export default function Login() {
               resizeMode="contain"
             />
           </TouchableOpacity>
+
           <View>
             <TextInput
               placeholder="Add a caption"
@@ -194,28 +212,6 @@ export default function Login() {
               </Text>
             </TouchableOpacity>
           </View>
-
-          <View style={{ position: "absolute", bottom: 40 }}>
-            <TouchableOpacity
-              style={{
-                alignItems: "center",
-                justifyContent: "center",
-                width: SIZES.width - 40,
-              }}
-              onPress={() => navigation.navigate("register")}
-            >
-              <Text
-                style={{
-                  color: COLORS.primaryText,
-                  fontSize: 18,
-                  fontFamily: "medium",
-                }}
-              >
-                Dont have an account yet?{" "}
-                <Text style={{ color: COLORS.secondaryText }}>Signup</Text>
-              </Text>
-            </TouchableOpacity>
-          </View>
         </SafeAreaView>
       </SafeAreaProvider>
       {(imageLoading || loading) && (
@@ -223,7 +219,7 @@ export default function Login() {
           <ActivityIndicator size="large" color={COLORS.primaryBg} />
         </View>
       )}
-    </View>
+    </KeyboardAwareScrollView>
   );
 }
 

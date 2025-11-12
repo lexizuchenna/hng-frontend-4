@@ -1,14 +1,17 @@
 import { FlatList, StyleSheet, Text, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import { useQuery } from "convex/react";
 
 import { COLORS } from "@/constants";
 import ProfileHeader from "@/components/ProfileHeader";
 import PostCard from "@/components/PostCard";
 import { useMainContext } from "@/providers/MainProvider";
 import EmptyPost from "@/components/EmptyPost";
+import { api } from "@/convex/_generated/api";
 
 export default function Profile() {
   const { user } = useMainContext();
+  const userPosts = useQuery(api.posts.fetchPostsByUser, { userId: user?.id! });
   return (
     <View style={{ flex: 1, backgroundColor: COLORS.secondaryBg }}>
       <SafeAreaProvider>
@@ -79,8 +82,8 @@ export default function Profile() {
             </Text>
 
             <FlatList
-              data={[]}
-              keyExtractor={({ id }) => id}
+              data={userPosts}
+              keyExtractor={({ _id }) => _id}
               renderItem={({ item }) => <PostCard post={item} />}
               ListFooterComponent={<View style={{ height: 250 }} />}
               showsVerticalScrollIndicator={false}
