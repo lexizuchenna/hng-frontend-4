@@ -21,6 +21,7 @@ import Onboarding from "./screens/Onboarding";
 import Feed from "./screens/main-navigation/Feed";
 import CreatePost from "./screens/main-navigation/CreatePost";
 import Profile from "./screens/main-navigation/Profile";
+import { Convex } from "./providers/Convex";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -68,73 +69,75 @@ export default function App() {
 
   return (
     <ToastProvider>
-      <MainProvider
-        user={user}
-        setUser={setUser}
-        isLogin={isLogin}
-        setIsLogin={setIsLogin}
-      >
-        <NavigationContainer>
-          <Stack.Navigator>
-            {!isLogin ? (
-              <Fragment>
-                <Stack.Screen
-                  name="on_boarding"
-                  component={Onboarding}
-                  options={{
-                    headerShown: false,
-                  }}
-                />
-                <Stack.Screen
-                  name="login"
-                  component={Login}
-                  options={{
-                    headerShown: false,
-                  }}
-                />
-                <Stack.Screen
-                  name="register"
-                  component={Register}
-                  options={{
-                    headerShown: false,
-                  }}
-                />
-              </Fragment>
-            ) : (
-              <Fragment>
-                <Stack.Screen
-                  name="main_navigation"
-                  component={MainNavigation}
-                  options={{
-                    headerShown: false,
-                  }}
-                />
-                <Stack.Screen
-                  name="feed"
-                  component={Feed}
-                  options={{
-                    headerShown: false,
-                  }}
-                />
-                <Stack.Screen
-                  name="create_post"
-                  component={CreatePost}
-                  options={{
-                    headerShown: false,
-                  }}
-                />
-                <Stack.Screen
-                  name="profile"
-                  component={Profile}
-                  options={{
-                    headerShown: false,
-                  }}
-                />
-              </Fragment>
-            )}
-          </Stack.Navigator>
-        </NavigationContainer>
-      </MainProvider>
+      <Convex>
+        <MainProvider
+          user={user}
+          setUser={setUser}
+          isLogin={isLogin}
+          setIsLogin={setIsLogin}
+        >
+          <NavigationContainer>
+            <Stack.Navigator>
+              {!isLogin ? (
+                <Fragment>
+                  <Stack.Screen
+                    name="on_boarding"
+                    component={Onboarding}
+                    options={{
+                      headerShown: false,
+                    }}
+                  />
+                  <Stack.Screen
+                    name="login"
+                    component={Login}
+                    options={{
+                      headerShown: false,
+                    }}
+                  />
+                  <Stack.Screen
+                    name="register"
+                    component={Register}
+                    options={{
+                      headerShown: false,
+                    }}
+                  />
+                </Fragment>
+              ) : (
+                <Fragment>
+                  <Stack.Screen
+                    name="main_navigation"
+                    component={MainNavigation}
+                    options={{
+                      headerShown: false,
+                    }}
+                  />
+                  <Stack.Screen
+                    name="feed"
+                    component={Feed}
+                    options={{
+                      headerShown: false,
+                    }}
+                  />
+                  <Stack.Screen
+                    name="create_post"
+                    component={CreatePost}
+                    options={{
+                      headerShown: false,
+                    }}
+                  />
+                  <Stack.Screen
+                    name="profile"
+                    component={Profile}
+                    options={{
+                      headerShown: false,
+                    }}
+                  />
+                </Fragment>
+              )}
+            </Stack.Navigator>
+          </NavigationContainer>
+        </MainProvider>
+      </Convex>
     </ToastProvider>
   );
 }
