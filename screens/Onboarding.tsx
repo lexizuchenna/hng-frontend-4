@@ -1,10 +1,68 @@
-import { StyleSheet, Text, View } from "react-native";
-import React from "react";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+
+import { COLORS, SIZES } from "@/constants";
+import { useNavigation } from "@react-navigation/native";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 
 export default function Onboarding() {
+  const navigation =
+    useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+
   return (
-    <View>
-      <Text>Onboarding</Text>
+    <View style={{ flex: 1, backgroundColor: COLORS.secondaryBg }}>
+      <SafeAreaProvider>
+        <SafeAreaView
+          style={{ flex: 1, justifyContent: "center", marginHorizontal: 20 }}
+        >
+          <Text
+            style={{
+              color: COLORS.primaryText,
+              fontSize: 40,
+              fontFamily: "bold",
+              textAlign: "center",
+              marginBottom: 15,
+            }}
+          >
+            Stay Close to What Matters
+          </Text>
+          <Text
+            style={{
+              color: COLORS.primaryText,
+              fontSize: 20,
+              fontFamily: "medium",
+              textAlign: "center",
+            }}
+          >
+            Join a community where your voice matters and your moments spark
+            conversations
+          </Text>
+
+          <View style={{ position: "absolute", bottom: 40 }}>
+            <TouchableOpacity
+              style={{
+                backgroundColor: COLORS.primaryBg,
+                paddingVertical: 13,
+                borderRadius: 8,
+                alignItems: "center",
+                justifyContent: "center",
+                width: SIZES.width - 40,
+              }}
+              onPress={() => navigation.navigate("register")}
+            >
+              <Text
+                style={{
+                  color: COLORS.primaryText,
+                  fontSize: 18,
+                  fontFamily: "medium",
+                }}
+              >
+                Next
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </SafeAreaView>
+      </SafeAreaProvider>
     </View>
   );
 }
