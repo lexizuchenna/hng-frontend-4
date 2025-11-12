@@ -1,9 +1,11 @@
 import {
   ActivityIndicator,
+  Keyboard,
   StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
+  TouchableWithoutFeedback,
   View,
 } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
@@ -27,114 +29,122 @@ export default function Register() {
 
   return (
     <View style={{ flex: 1, backgroundColor: COLORS.secondaryBg }}>
-      <SafeAreaProvider>
-        <SafeAreaView style={{ flex: 1, marginHorizontal: 20, paddingTop: 30 }}>
-          <Text
-            style={{
-              color: COLORS.primaryText,
-              fontSize: 40,
-              fontFamily: "medium",
-              marginBottom: 15,
-            }}
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+        <SafeAreaProvider>
+          <SafeAreaView
+            style={{ flex: 1, marginHorizontal: 20, paddingTop: 30 }}
           >
-            Hello!
-          </Text>
-          <View>
-            <TextInput
-              placeholder="Full name"
-              placeholderTextColor="rgba(255, 255, 255, .3)"
-              style={styles.input}
-              value={formData.name}
-              onChangeText={(t) =>
-                setFormData((prev) => ({ ...prev, name: t }))
-              }
-            />
-            <TextInput
-              placeholder="Email address"
-              placeholderTextColor="rgba(255, 255, 255, .3)"
-              style={styles.input}
-              textContentType="emailAddress"
-              keyboardType="email-address"
-              value={formData.email}
-              onChangeText={(t) =>
-                setFormData((prev) => ({ ...prev, email: t }))
-              }
-            />
-            <TextInput
-              placeholder="Password"
-              placeholderTextColor="rgba(255, 255, 255, .3)"
-              style={styles.input}
-              textContentType="password"
-              value={formData.password}
-              secureTextEntry
-              onChangeText={(t) =>
-                setFormData((prev) => ({ ...prev, password: t }))
-              }
-            />
-            <TextInput
-              placeholder="Confirm Password"
-              placeholderTextColor="rgba(255, 255, 255, .3)"
-              style={styles.input}
-              textContentType="password"
-              value={formData.confirm_password}
-              secureTextEntry
-              onChangeText={(t) =>
-                setFormData((prev) => ({ ...prev, confirm_password: t }))
-              }
-            />
-          </View>
-
-          <View style={{ marginTop: 40 }}>
-            <TouchableOpacity
+            <Text
               style={{
-                backgroundColor: COLORS.primaryBg,
-                paddingVertical: 13,
-                borderRadius: 8,
-                alignItems: "center",
-                justifyContent: "center",
-                width: SIZES.width - 40,
+                color: COLORS.primaryText,
+                fontSize: 40,
+                fontFamily: "medium",
+                marginBottom: 15,
               }}
-              onPress={() => handleSignup(formData, setLoading)}
             >
-              <Text
+              Hello!
+            </Text>
+            <View>
+              <TextInput
+                placeholder="Full name"
+                placeholderTextColor="rgba(255, 255, 255, .3)"
+                style={styles.input}
+                value={formData.name}
+                onChangeText={(t) =>
+                  setFormData((prev) => ({ ...prev, name: t }))
+                }
+              />
+              <TextInput
+                placeholder="Email address"
+                placeholderTextColor="rgba(255, 255, 255, .3)"
+                style={styles.input}
+                textContentType="emailAddress"
+                keyboardType="email-address"
+                value={formData.email}
+                onChangeText={(t) =>
+                  setFormData((prev) => ({ ...prev, email: t }))
+                }
+              />
+              <TextInput
+                placeholder="Password"
+                placeholderTextColor="rgba(255, 255, 255, .3)"
+                style={styles.input}
+                textContentType="password"
+                value={formData.password}
+                secureTextEntry
+                onChangeText={(t) =>
+                  setFormData((prev) => ({ ...prev, password: t }))
+                }
+              />
+              <TextInput
+                placeholder="Confirm Password"
+                placeholderTextColor="rgba(255, 255, 255, .3)"
+                style={styles.input}
+                textContentType="password"
+                value={formData.confirm_password}
+                secureTextEntry
+                onChangeText={(t) =>
+                  setFormData((prev) => ({ ...prev, confirm_password: t }))
+                }
+              />
+            </View>
+
+            <View style={{ marginTop: 40 }}>
+              <TouchableOpacity
                 style={{
-                  color: COLORS.primaryText,
-                  fontSize: 18,
-                  fontFamily: "medium",
+                  backgroundColor: COLORS.primaryBg,
+                  paddingVertical: 13,
+                  borderRadius: 8,
+                  alignItems: "center",
+                  justifyContent: "center",
+                  width: SIZES.width - 40,
+                }}
+                disabled={loading}
+                onPress={() => {
+                  Keyboard.dismiss();
+                  handleSignup(formData, setLoading);
                 }}
               >
-                {loading ? (
-                  <ActivityIndicator size="small" color={"#fff"} />
-                ) : (
-                  "Sign up"
-                )}
-              </Text>
-            </TouchableOpacity>
-          </View>
+                <Text
+                  style={{
+                    color: COLORS.primaryText,
+                    fontSize: 18,
+                    fontFamily: "medium",
+                  }}
+                >
+                  {loading ? (
+                    <ActivityIndicator size="small" color={"#fff"} />
+                  ) : (
+                    "Sign up"
+                  )}
+                </Text>
+              </TouchableOpacity>
+            </View>
 
-          <View style={{ position: "absolute", bottom: 40 }}>
-            <TouchableOpacity
-              style={{
-                alignItems: "center",
-                justifyContent: "center",
-                width: SIZES.width - 40,
-              }}
-              onPress={() => navigation.navigate("login")}
-            >
-              <Text
+            <View style={{ position: "absolute", bottom: 40 }}>
+              <TouchableOpacity
                 style={{
-                  color: COLORS.primaryText,
-                  fontSize: 18,
-                  fontFamily: "medium",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  width: SIZES.width - 40,
                 }}
+                onPress={() => navigation.navigate("login")}
               >
-                Already have an account?{" "}
-                <Text style={{ color: COLORS.secondaryText }}>Login</Text>
-              </Text>
-            </TouchableOpacity>
-          </View>
-        </SafeAreaView>
-      </SafeAreaProvider>
+                <Text
+                  style={{
+                    color: COLORS.primaryText,
+                    fontSize: 18,
+                    fontFamily: "medium",
+                  }}
+                >
+                  Already have an account?{" "}
+                  <Text style={{ color: COLORS.secondaryText }}>Login</Text>
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </SafeAreaView>
+        </SafeAreaProvider>
+      </TouchableWithoutFeedback>
     </View>
   );
 }

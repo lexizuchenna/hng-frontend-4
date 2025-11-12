@@ -13,7 +13,6 @@ export const createPost = mutation({
   },
   handler: async (ctx, args) => {
     const user = await ctx.db.get(args.user.id as any);
-    console.log("user: ", user);
     if (!user) {
       throw new Error("User not found");
     }

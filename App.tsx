@@ -1,10 +1,10 @@
 import {
-  Roboto_400Regular,
-  Roboto_500Medium,
-  Roboto_600SemiBold,
-  Roboto_700Bold,
-  Roboto_800ExtraBold,
-} from "@expo-google-fonts/roboto";
+  Inter_400Regular,
+  Inter_500Medium,
+  Inter_600SemiBold,
+  Inter_700Bold,
+  Inter_800ExtraBold,
+} from "@expo-google-fonts/inter";
 import { NavigationContainer } from "@react-navigation/native";
 import * as Font from "expo-font";
 import * as SecureStore from "expo-secure-store";
@@ -33,11 +33,11 @@ export default function App() {
   SplashScreen.preventAutoHideAsync();
 
   const [fontsLoaded] = Font.useFonts({
-    regular: Roboto_400Regular,
-    medium: Roboto_500Medium,
-    "semi-bold": Roboto_600SemiBold,
-    bold: Roboto_700Bold,
-    "extra-bold": Roboto_800ExtraBold,
+    regular: Inter_400Regular,
+    medium: Inter_500Medium,
+    "semi-bold": Inter_600SemiBold,
+    bold: Inter_700Bold,
+    "extra-bold": Inter_800ExtraBold,
   });
 
   const loadResources = useCallback(async () => {

@@ -1,4 +1,4 @@
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
 import { COLORS, SIZES } from "@/constants";
@@ -13,8 +13,20 @@ export default function Onboarding() {
     <View style={{ flex: 1, backgroundColor: COLORS.secondaryBg }}>
       <SafeAreaProvider>
         <SafeAreaView
-          style={{ flex: 1, justifyContent: "center", marginHorizontal: 20 }}
+          style={{
+            flex: 1,
+            justifyContent: "center",
+            alignItems: "center",
+            marginHorizontal: 20,
+          }}
         >
+          <Image
+            source={require("../assets/images/icon.png")}
+            style={{
+              width: 100,
+              height: 100,
+            }}
+          />
           <Text
             style={{
               color: COLORS.primaryText,
@@ -57,7 +69,7 @@ export default function Onboarding() {
                   fontFamily: "bold",
                 }}
               >
-                Next
+                Sign up
               </Text>
             </TouchableOpacity>
             <TouchableOpacity

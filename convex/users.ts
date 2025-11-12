@@ -1,7 +1,7 @@
 import bcrypt from "bcryptjs";
 import { v } from "convex/values";
 
-import { mutation, query } from "./_generated/server";
+import { mutation } from "./_generated/server";
 
 export const createUser = mutation({
   args: {
@@ -46,14 +46,6 @@ export const loginUser = mutation({
 
     if (!is_match) throw new Error("Invalid password");
 
-    return user;
-  },
-});
-
-export const getUserById = query({
-  args: { id: v.id("users") },
-  handler: async (ctx, args) => {
-    const user = await ctx.db.get(args.id);
     return user;
   },
 });
