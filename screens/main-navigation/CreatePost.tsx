@@ -1,4 +1,5 @@
 import {
+  ActivityIndicator,
   Image,
   StyleSheet,
   Text,
@@ -9,21 +10,109 @@ import {
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { useState } from "react";
+import * as ImagePicker from "expo-image-picker";
+import { useMutation } from "convex/react";
 
 import { COLORS, SIZES } from "@/constants";
+import { api } from "@/convex/_generated/api";
+import { useMainContext } from "@/providers/MainProvider";
+import { useToast } from "@/providers/ToastProvider";
+import { extractConvexError } from "@/utils";
 
 export default function Login() {
   const navigation = useNavigation<NavigationProp>();
+  const [imageLoading, setImageLoading] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(false);
+  const { user } = useMainContext();
 
-  const [formData, setFormData] = useState<{
-    media: {
-      photo?: string;
-    };
-    caption: string;
-    description?: string;
-  }>({ caption: "", description: "", media: { photo: "" } });
+  const { showToast } = useToast();
 
-  const handleCreatePost = async () => {};
+  const generateUploadUrl = useMutation(api.storage.generateUploadUrl);
+  const createPost = useMutation(api.posts.createPost);
+  const getUrl = useMutation(api.storage.getImageUrlFromId);
+  const [formData, setFormData] = useState<Post>({
+    caption: "",
+    description: "",
+    user: { id: user?.id!, name: user?.name! },
+    image_url: "",
+    created_at: new Date().toISOString(),
+  });
+
+  const pickAndUploadImage = async () => {
+    const permissionResult =
+      await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (!permissionResult.granted) {
+      showToast("Allow access to library to upload photos", "error");
+      return;
+    }
+
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ["images"],
+      quality: 0.8,
+      allowsEditing: true,
+    });
+
+    if (result.canceled) return;
+
+    const image = result.assets[0];
+
+    setImageLoading(true);
+
+    try {
+      const uploadUrl = await generateUploadUrl();
+
+      const response = await fetch(uploadUrl, {
+        method: "POST",
+        headers: { "Content-Type": image.mimeType || "image/jpeg" },
+        body: await (await fetch(image.uri)).blob(),
+      });
+
+      const { storageId } = await response.json();
+
+      const image_url = await getUrl({ storageId });
+
+      if (!image_url) {
+        showToast("Image upload unsuccessful, try again", "error");
+        return;
+      }
+
+      setFormData((prev) => ({ ...prev, image_url }));
+    } catch (err: any) {
+      console.error("Upload failed", err);
+      showToast("Upload failed: " + err.message, "error");
+    } finally {
+      setImageLoading(false);
+    }
+  };
+
+  const handleCreatePost = async () => {
+    const { caption, image_url } = formData;
+
+    try {
+      if (!caption || !image_url) {
+        showToast("Image and caption are required", "error");
+        return;
+      }
+
+      setLoading(true);
+
+      const { created_at, ...rest } = formData;
+
+      const post = await createPost(rest);
+      if (!post) {
+        showToast("Error creating post", "error");
+        return;
+      }
+
+      showToast("Post successfully created!!!", "success");
+      navigation.navigate("feed");
+    } catch (error) {
+      console.log("error: ", error);
+      showToast(extractConvexError(error), "error");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <View style={{ flex: 1, backgroundColor: COLORS.secondaryBg }}>
@@ -42,11 +131,17 @@ export default function Login() {
           <TouchableOpacity
             activeOpacity={0.8}
             style={{ height: 300, width: "100%" }}
+            onPress={pickAndUploadImage}
           >
             <Image
-              source={require("../../assets/images/upload.png")}
+              source={
+                !formData.image_url
+                  ? require("../../assets/images/upload.png")
+                  : { uri: formData.image_url }
+              }
               style={{ width: "100%" }}
               height={300}
+              resizeMode="contain"
             />
           </TouchableOpacity>
           <View>
@@ -123,6 +218,11 @@ export default function Login() {
           </View>
         </SafeAreaView>
       </SafeAreaProvider>
+      {(imageLoading || loading) && (
+        <View style={styles.loadingImage}>
+          <ActivityIndicator size="large" color={COLORS.primaryBg} />
+        </View>
+      )}
     </View>
   );
 }
@@ -139,5 +239,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     borderRadius: 8,
     marginBottom: 17,
+  },
+  loadingImage: {
+    height: SIZES.height,
+    width: SIZES.width,
+    backgroundColor: "rgba(0, 0, 0, .3)",
+    justifyContent: "center",
+    alignItems: "center",
+    position: "absolute",
+    inset: 0,
   },
 });

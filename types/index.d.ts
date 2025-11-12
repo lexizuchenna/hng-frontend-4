@@ -17,6 +17,17 @@ declare global {
     created_at: string;
   };
 
+  type Post = {
+    user: {
+      id: string;
+      name: string;
+    };
+    image_url: string;
+    caption: string;
+    description: string;
+    created_at: string;
+  };
+
   type MainContextType = {
     user: User | null;
     setUser: React.Dispatch<React.SetStateAction<User | null>>;
