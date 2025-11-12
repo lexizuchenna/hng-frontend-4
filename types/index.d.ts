@@ -34,4 +34,17 @@ declare global {
   };
 
   type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
+
+  type MainScreens = "feed" | "create-post" | "profile";
+
+  type Post = {
+    user: User;
+    media: {
+      photo?: string;
+      video?: string;
+    };
+    caption: string;
+    description: string;
+    created_at: string;
+  };
 }

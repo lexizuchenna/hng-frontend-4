@@ -27,7 +27,7 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 export default function App() {
   const [ready, setReady] = useState<boolean>(false);
   const [user, setUser] = useState<User | null>(null);
-  const [isLogin, setIsLogin] = useState<boolean>(false);
+  const [isLogin, setIsLogin] = useState<boolean>(true);
 
   SplashScreen.preventAutoHideAsync();
 
