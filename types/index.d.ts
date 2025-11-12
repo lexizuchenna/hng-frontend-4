@@ -41,10 +41,9 @@ declare global {
     user: User;
     media: {
       photo?: string;
-      video?: string;
     };
     caption: string;
-    description: string;
+    description?: string;
     created_at: string;
   };
 }
