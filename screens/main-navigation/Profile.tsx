@@ -12,7 +12,7 @@ export default function Login() {
     <View style={{ flex: 1, backgroundColor: COLORS.secondaryBg }}>
       <SafeAreaProvider>
         <SafeAreaView style={{ flex: 1, marginHorizontal: 20, paddingTop: 30 }}>
-          <ProfileHeader onLogout={handleLogout} />
+          <ProfileHeader />
 
           <View
             style={{

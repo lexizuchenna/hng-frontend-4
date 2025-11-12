@@ -14,6 +14,7 @@ declare global {
     name: string;
     id: string;
     email: string;
+    created_at: string;
   };
 
   type MainContextType = {
@@ -25,6 +26,11 @@ declare global {
       formData: SignUpProps["formData"],
       setLoading: SignUpProps["setLoading"]
     ) => void;
+    handleLogin: (
+      formData: LoginProps["formData"],
+      setLoading: LoginProps["setLoading"]
+    ) => void;
+    handleLogout: () => void;
   };
 
   type RootStackParamList = {
@@ -58,8 +64,18 @@ declare global {
     confirm_password: string;
   };
 
+  type LoginUserForm = {
+    password: string;
+    email: string;
+  };
+
   type SignUpProps = {
     formData: CreateUserForm;
+    setLoading: React.Dispatch<React.SetStateAction<boolean>>;
+  };
+
+  type LoginProps = {
+    formData: LoginUserProps;
     setLoading: React.Dispatch<React.SetStateAction<boolean>>;
   };
 }

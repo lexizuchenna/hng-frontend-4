@@ -32,7 +32,7 @@ export const createUser = mutation({
   },
 });
 
-export const loginUser = query({
+export const loginUser = mutation({
   args: { email: v.string(), password: v.string() },
   handler: async (ctx, args) => {
     const user = await ctx.db

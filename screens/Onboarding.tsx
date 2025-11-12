@@ -54,10 +54,32 @@ export default function Onboarding() {
                 style={{
                   color: COLORS.primaryText,
                   fontSize: 18,
-                  fontFamily: "medium",
+                  fontFamily: "bold",
                 }}
               >
                 Next
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={{
+                backgroundColor: COLORS.primaryText,
+                paddingVertical: 13,
+                borderRadius: 8,
+                alignItems: "center",
+                justifyContent: "center",
+                width: SIZES.width - 40,
+                marginTop: 10,
+              }}
+              onPress={() => navigation.navigate("login")}
+            >
+              <Text
+                style={{
+                  color: COLORS.primaryBg,
+                  fontSize: 18,
+                  fontFamily: "bold",
+                }}
+              >
+                Login
               </Text>
             </TouchableOpacity>
           </View>

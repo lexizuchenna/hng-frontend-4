@@ -1,8 +1,10 @@
 import { createContext, useContext } from "react";
+import { useMutation } from "convex/react";
+import * as SecureStore from "expo-secure-store";
+
+import { api } from "@/convex/_generated/api";
 import { useToast } from "./ToastProvider";
 import { extractConvexError } from "@/utils";
-import { useMutation } from "convex/react";
-import { api } from "@/convex/_generated/api";
 
 const MainContext = createContext<MainContextType | null>(null);
 
@@ -24,6 +26,7 @@ export default function MainProvider({
   const { showToast } = useToast();
 
   const createUser = useMutation(api.users.createUser);
+  const loginUser = useMutation(api.users.loginUser);
 
   const handleSignup = async (
     formData: SignUpProps["formData"],
@@ -51,7 +54,66 @@ export default function MainProvider({
       setLoading(false);
     }
   };
-  const value = { user, setUser, isLogin, setIsLogin, handleSignup };
+
+  const handleLogin = async (
+    formData: SignUpProps["formData"],
+    setLoading: SignUpProps["setLoading"]
+  ) => {
+    try {
+      const { email, password } = formData;
+      if (!email || !password) {
+        showToast("All fields are required", "error");
+        return;
+      }
+
+      setLoading(true);
+
+      const user = await loginUser({ email, password });
+
+      if (user) {
+        setUser({
+          id: user._id,
+          email: user.email,
+          name: user.name,
+          created_at: user.created_at,
+        });
+        setIsLogin(true);
+        await SecureStore.setItemAsync(
+          "user",
+          JSON.stringify({
+            id: user._id,
+            email: user.email,
+            name: user.name,
+            created_at: user.created_at,
+          })
+        );
+      }
+    } catch (error: any) {
+      console.log("error: ", error.message);
+      showToast(extractConvexError(error), "error");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleLogout = async () => {
+    try {
+      setIsLogin(false);
+      await SecureStore.deleteItemAsync("user");
+    } catch (error: any) {
+      console.log("error: ", error.message);
+      showToast(extractConvexError(error), "error");
+    }
+  };
+  const value = {
+    user,
+    setUser,
+    isLogin,
+    setIsLogin,
+    handleSignup,
+    handleLogin,
+    handleLogout,
+  };
   return <MainContext.Provider value={value}>{children}</MainContext.Provider>;
 }
 

@@ -1,4 +1,5 @@
 import {
+  ActivityIndicator,
   StyleSheet,
   Text,
   TextInput,
@@ -9,16 +10,18 @@ import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { COLORS, SIZES } from "@/constants";
 import { useNavigation } from "@react-navigation/native";
 import { useState } from "react";
+import { useMainContext } from "@/providers/MainProvider";
 
 export default function Login() {
   const navigation = useNavigation<NavigationProp>();
+  const [loading, setLoading] = useState<boolean>(false);
 
-  const [formData, setFormData] = useState<{
-    email: string;
-    password: string;
-  }>({ email: "", password: "" });
+  const { handleLogin } = useMainContext();
 
-  const handleLogin = async () => {};
+  const [formData, setFormData] = useState<LoginUserForm>({
+    email: "",
+    password: "",
+  });
 
   return (
     <View style={{ flex: 1, backgroundColor: COLORS.secondaryBg }}>
@@ -69,7 +72,8 @@ export default function Login() {
                 justifyContent: "center",
                 width: SIZES.width - 40,
               }}
-              onPress={handleLogin}
+              onPress={() => handleLogin(formData, setLoading)}
+              disabled={loading}
             >
               <Text
                 style={{
@@ -78,7 +82,11 @@ export default function Login() {
                   fontFamily: "medium",
                 }}
               >
-                Login
+                {loading ? (
+                  <ActivityIndicator size="small" color={"#fff"} />
+                ) : (
+                  "Login"
+                )}
               </Text>
             </TouchableOpacity>
           </View>

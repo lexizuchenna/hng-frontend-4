@@ -2,8 +2,10 @@ import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import React from "react";
 import { COLORS } from "@/constants";
 import { Feather } from "@expo/vector-icons";
+import { useMainContext } from "@/providers/MainProvider";
 
-export default function ProfileHeader({ onLogout }: { onLogout: () => void }) {
+export default function ProfileHeader() {
+  const { handleLogout } = useMainContext();
   return (
     <View
       style={{
@@ -24,7 +26,7 @@ export default function ProfileHeader({ onLogout }: { onLogout: () => void }) {
       >
         User profile
       </Text>
-      <TouchableOpacity onPress={onLogout}>
+      <TouchableOpacity onPress={handleLogout}>
         <Feather name="log-out" size={25} color={COLORS.primaryText} />
       </TouchableOpacity>
     </View>

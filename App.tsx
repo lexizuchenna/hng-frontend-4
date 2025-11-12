@@ -45,6 +45,7 @@ export default function App() {
       const savedUser = await SecureStore.getItemAsync("user");
       if (savedUser) {
         setUser(JSON.parse(savedUser));
+        setIsLogin(true);
       }
     } catch (e) {
       console.error("Failed to load user:", e);
